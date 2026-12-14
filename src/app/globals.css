@@ -1,0 +1,9 @@
+/* Hallmark · shape: step 3 · genre: editorial · theme: brand (Pienso Diseño, spec brand/logo-source.jpg 2026-12-14)
+ * paper: oklch(100% 0 0) · accent: oklch(24.78% 0 0) · display: Albert Sans · body: Albert Sans · hero: step 3 · nav: step 3 · footer: step 3 · signature: step 3
+ * axes: light/geometric-sans/neutral · surface: absolute · posture: step 3 · contrast: pass · fold: step 3 · v2.0.0 */
+/* Hallmark · pre-emit critique: tokens only, no page yet; the critique runs with the first page in step 3 */
+/* Hallmark · waive 7b · surface: absolute, pure white paper · Pienso Diseño asked for a white gallery wall so the featured design work carries every colour */
+/* Hallmark · waive 22 · no anchor hue anywhere, the logo samples at #212121 with zero chroma · strict monochrome is the Pienso Diseño brand, chosen by the client */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
