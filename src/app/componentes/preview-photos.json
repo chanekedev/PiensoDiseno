@@ -1,0 +1,80 @@
+[
+  {
+    "id": "Wood Type close-up.jpg",
+    "slug": "wood-type",
+    "src": "/preview/wood-type.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "un bloque de tipos de madera antiguos, compuestos al revés sobre un fondo claro",
+    "color": "#9c9890",
+    "position": "50% 45%",
+    "author": "Adam Lusch",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wood_Type_close-up.jpg"
+  },
+  {
+    "id": "OSCAL 2017 silkscreen printed materials 29.jpg",
+    "slug": "silkscreen-prints",
+    "src": "/preview/silkscreen-prints.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "un marco de serigrafía levantado sobre una impresión roja recién hecha en una prensa de bisagra, en un taller con gente",
+    "color": "#705655",
+    "position": "40% 50%",
+    "author": "Manolis Angelakis",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:OSCAL_2017_silkscreen_printed_materials_29.jpg"
+  },
+  {
+    "id": "Buntstifte -- 2021 -- 9148.jpg",
+    "slug": "pencils",
+    "src": "/preview/pencils.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "un abanico de lápices de colores sobre una superficie oscura, con las puntas enfocadas",
+    "color": "#643e24",
+    "position": "30% 60%",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Buntstifte_--_2021_--_9148.jpg"
+  },
+  {
+    "id": "Fragment of 160 Front Street West, Toronto.jpg",
+    "slug": "glass-facade",
+    "src": "/preview/glass-facade.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "una fachada curva de vidrio azul en paneles diagonales",
+    "color": "#324f6e",
+    "position": "50% 50%",
+    "author": "Maksim Sokolov",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fragment_of_160_Front_Street_West,_Toronto.jpg"
+  },
+  {
+    "id": "Open Book b&w.jpg",
+    "slug": "open-book",
+    "src": "/preview/open-book.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "las páginas abiertas de un libro con poca profundidad de campo, en blanco y negro",
+    "color": "#5c5451",
+    "position": "50% 60%",
+    "author": "Bibliothek Wissenschaftspark Albert Einstein",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Open_Book_b%26w.jpg"
+  },
+  {
+    "id": "Screen printing demonstration at TEDxUTM.jpg",
+    "slug": "screen-printing",
+    "src": "/preview/screen-printing.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "unas manos pasan una racleta de madera por un marco de serigrafía con tinta roja",
+    "color": "#85503a",
+    "position": "45% 45%",
+    "author": "Ahmad Ali Karim",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Screen_printing_demonstration_at_TEDxUTM.jpg"
+  }
+]

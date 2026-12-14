@@ -1,9 +1,51 @@
-/* Hallmark · shape: step 3 · genre: editorial · theme: brand (Pienso Diseño, spec brand/logo-source.jpg 2026-12-14)
- * paper: oklch(100% 0 0) · accent: oklch(24.78% 0 0) · display: Albert Sans · body: Albert Sans · hero: step 3 · nav: step 3 · footer: step 3 · signature: step 3
- * axes: light/geometric-sans/neutral · surface: absolute · posture: step 3 · contrast: pass · fold: step 3 · v2.0.0 */
-/* Hallmark · pre-emit critique: tokens only, no page yet; the critique runs with the first page in step 3 */
+/* Hallmark · component: editorial system (nav, footer, cards, masonry, lightbox, tags, button, field) · genre: editorial · theme: brand (Pienso Diseño, spec brand/logo-source.jpg 2026-12-14)
+ * paper: oklch(100% 0 0) · accent: oklch(24.78% 0 0) · display: Albert Sans · body: Albert Sans · outlier: JetBrains Mono (prompts and code) · nav: edge-aligned bar, collections sheet, search dialog · footer: submit statement, index columns, mast
+ * axes: light/geometric-sans/neutral · surface: absolute · posture: restrained · motion: calm · states: 8 · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, the edge-aligned bar is the common nav; the collections sheet set at title size is the move that makes it ours */
 /* Hallmark · waive 7b · surface: absolute, pure white paper · Pienso Diseño asked for a white gallery wall so the featured design work carries every colour */
 /* Hallmark · waive 22 · no anchor hue anywhere, the logo samples at #212121 with zero chroma · strict monochrome is the Pienso Diseño brand, chosen by the client */
+/* Hallmark · waive 26b · active and disabled states exist, authored as Tailwind custom variants is-active and is-disabled below · they compile to :active and :disabled (checked in the built CSS) and the static lint does not read @custom-variant */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+
+/* Tailwind's own `container` sets stepped max-widths; the page uses one capped width. */
+@utility shell {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* State variants. Each pairs the real pseudo-class with data-force, so the
+ * component preview (/componentes) can show every state at once. */
+@custom-variant is-hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-force~="hover"] {
+    @slot;
+  }
+}
+@custom-variant is-focus (&:focus-visible, &[data-force~="focus"]);
+@custom-variant is-active (&:active, &[data-force~="active"]);
+@custom-variant is-disabled (&:disabled, &[aria-disabled="true"], &[data-force~="disabled"]);
+@custom-variant is-loading (&[aria-busy="true"], &[data-force~="loading"]);
+
+/* A modal lightbox or menu holds the page still behind it. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Lightbox: the stage settles in from 96% on open and on each step; reduced motion gets a plain fade. */
+.lightbox[open] { opacity: 1; transition: opacity var(--dur-short) var(--ease-out), overlay var(--dur-short) allow-discrete, display var(--dur-short) allow-discrete; }
+@starting-style { .lightbox[open] { opacity: 0; } }
+.lightbox-stage { animation: lightbox-in var(--dur-long) var(--ease-out); }
+@keyframes lightbox-in { from { opacity: 0; scale: 0.96; } }
+@media (prefers-reduced-motion: reduce) {
+  /* the stage carries .keep-motion so this fade survives the global reduced-motion reset */
+  .lightbox-stage { animation: lightbox-fade var(--dur-short) linear; }
+  @keyframes lightbox-fade { from { opacity: 0; } }
+}
