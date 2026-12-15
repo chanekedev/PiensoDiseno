@@ -96,10 +96,13 @@ export function PostCard({
   index,
   headingLevel = 3,
   priority = false,
+  aspect,
   forceState,
 }: {
   post: PostSummary;
   variant?: "tile" | "lead" | "row";
+  /** Crop tiles to one ratio ("3 / 2") where a row should line up; masonry leaves it unset. */
+  aspect?: string;
   /** Position in a ranked list, for the row variant. */
   index?: number;
   headingLevel?: 2 | 3;
@@ -155,7 +158,7 @@ export function PostCard({
 
   return (
     <article className={`${cardFrame} grid gap-3`} data-force={forceState}>
-      <Cover post={post} priority={priority} sizes={tileSizes} />
+      <Cover post={post} priority={priority} sizes={tileSizes} aspect={aspect} />
       <div className="grid gap-2">
         <Meta post={post} />
         <H className="text-title">

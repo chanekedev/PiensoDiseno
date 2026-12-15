@@ -8,7 +8,6 @@ import { MasonryGrid } from "@/components/editorial/masonry-grid";
 import { PostCard } from "@/components/editorial/post-card";
 import { CollectionTag, PostLabel, SoftwareTag } from "@/components/editorial/tags";
 import { CollectionsDisclosure, SearchLauncher } from "@/components/site/nav-parts";
-import { NewsletterForm, type NewsletterPreview } from "@/components/site/newsletter-form";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
 import { Button, ButtonLink, type ForcedState } from "@/components/ui/button";
@@ -101,15 +100,6 @@ const buttonStates: { name: string; force?: ForcedState }[] = [
   { name: "Cargando", force: "loading" },
 ];
 
-const newsletterStates: { name: string; preview?: NewsletterPreview }[] = [
-  { name: "Reposo" },
-  { name: "Error de validación", preview: "invalid" },
-  { name: "Desactivado", preview: "disabled" },
-  { name: "Enviando", preview: "sending" },
-  { name: "Error del servicio", preview: "error" },
-  { name: "Hecho", preview: "done" },
-];
-
 const grid = "grid gap-8 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]";
 
 export default function ComponentsPreview() {
@@ -158,16 +148,6 @@ export default function ComponentsPreview() {
             <Field id="f-desactivado" label="Desactivado" forceState="disabled" defaultValue="Estudio Ejemplo" />
             <Field id="f-error" label="Correo de contacto" defaultValue="estudio@" error="Revisa el correo: falta el dominio." />
             <Field id="f-pista" label="Enlace al proyecto" hint="Behance, tu portafolio o la web del cliente." type="url" />
-          </div>
-        </Section>
-
-        <Section id="boletin" title="Boletín">
-          <div className="grid gap-10 min-[60rem]:grid-cols-[repeat(2,minmax(0,1fr))]">
-            {newsletterStates.map((s) => (
-              <State key={s.name} name={s.name}>
-                <NewsletterForm preview={s.preview} />
-              </State>
-            ))}
           </div>
         </Section>
 

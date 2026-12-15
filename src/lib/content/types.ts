@@ -44,3 +44,60 @@ export type SocialLink = {
   label: string;
   href: string;
 };
+
+export type SoftwareRef = { slug: string; name: string };
+
+export type CreditLine = {
+  name: string;
+  role: string | null;
+  links: SocialLink[];
+};
+
+export type AuthorRef = {
+  username: string;
+  displayName: string;
+  bio: string | null;
+  avatar: ImageAsset | null;
+  links: SocialLink[];
+};
+
+export type Attachment = {
+  id: string;
+  fileName: string;
+  description: string | null;
+  sizeBytes: number | null;
+};
+
+/** Everything the reader page needs. */
+export type PostDetail = PostSummary & {
+  id: string;
+  body: BlockDoc;
+  readingMinutes: number;
+  updatedAt: string;
+  author: AuthorRef | null;
+  credits: CreditLine[];
+  software: SoftwareRef[];
+  attachments: Attachment[];
+  source: { name: string | null; url: string } | null;
+  sponsor: { name: string; url: string } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    image: ImageAsset | null;
+    canonical: string | null;
+    noindex: boolean;
+  };
+};
+
+/* Block document: the Tiptap/ProseMirror JSON stored in posts.body. */
+export type BlockMark = { type: string; attrs?: Record<string, unknown> };
+export type BlockNode = {
+  type: string;
+  attrs?: Record<string, unknown>;
+  content?: BlockNode[];
+  text?: string;
+  marks?: BlockMark[];
+};
+export type BlockDoc = { type: "doc"; content?: BlockNode[] };
+
+export type Page<T> = { items: T[]; total: number; page: number; pageCount: number };

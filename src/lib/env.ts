@@ -28,3 +28,17 @@ export function supabasePublishableKey(): string {
 export function siteUrl(): URL {
   return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
 }
+
+/**
+ * True when the public Supabase variables exist. Public reads return empty
+ * results without them, so `next build` and the component preview work on a
+ * fresh checkout before a Supabase project is connected.
+ */
+export function isSupabaseConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+}
+
+/** Public contact address shown on Sobre, Publicidad and Privacidad. Optional. */
+export function contactEmail(): string | null {
+  return process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null;
+}

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
@@ -23,6 +24,8 @@ const RANK: Record<StaffRole, number> = { author: 1, editor: 2, admin: 3 };
  * and for accounts without a role. Request-time: call behind <Suspense>.
  */
 export const getStaffMember = cache(async (): Promise<StaffMember | null> => {
+  // The Supabase client and getClaims() read the clock (token expiry): request time only.
+  await io();
   const supabase = await createStaffClient();
   const { data: auth } = await supabase.auth.getClaims();
   const userId = auth?.claims?.sub;

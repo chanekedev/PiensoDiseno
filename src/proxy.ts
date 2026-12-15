@@ -7,6 +7,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * the real authorization is the role check in `@/lib/auth/staff` and RLS.
  * Public pages never pass through here, so they stay cacheable.
  */
+const PUBLIC_PATHS = new Set(["/estudio/acceso", "/estudio/confirmar"]);
+
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -31,9 +33,10 @@ export async function proxy(request: NextRequest) {
   // getClaims() verifies the JWT; never trust getSession() on the server.
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
-  const isSignIn = request.nextUrl.pathname === "/estudio/acceso";
+  // Sign-in and the email-link landing must stay reachable while signed out.
+  const isPublic = PUBLIC_PATHS.has(request.nextUrl.pathname);
 
-  if (!signedIn && !isSignIn) {
+  if (!signedIn && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/estudio/acceso";
     url.searchParams.set("next", request.nextUrl.pathname);

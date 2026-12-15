@@ -6,7 +6,6 @@ import { ButtonLink } from "@/components/ui/button";
 import type { CollectionRef, SocialLink } from "@/lib/content/types";
 import { routes } from "@/lib/routes";
 
-import { NewsletterForm, type NewsletterPreview } from "./newsletter-form";
 
 const footerLink =
   "inline-block py-1 text-md no-underline decoration-1 underline-offset-[0.16em] " +
@@ -36,46 +35,34 @@ function Column({ title, links }: { title: string; links: { label: string; href:
 }
 
 /**
- * Footer: the invitation to send work (the site runs on submissions), the
- * newsletter, an index of collections and site pages, then the mast.
+ * Footer: the invitation to send work (the site runs on submissions), an
+ * index of collections and site pages, then the mast. The newsletter form
+ * (./newsletter-form.tsx) joins here once a provider is chosen.
  * `social` renders only when real profiles exist; `credits` carries photo
  * credits for any stand-in imagery on the page.
  */
 export function SiteFooter({
   collections,
   social = [],
-  newsletterEndpoint,
-  newsletterPreview,
   credits,
 }: {
   collections: CollectionRef[];
   social?: SocialLink[];
-  newsletterEndpoint?: string;
-  newsletterPreview?: NewsletterPreview;
   credits?: ReactNode;
 }) {
   return (
     <footer className="mt-(--section-gap) border-t border-ink bg-paper">
-      <div className="shell grid gap-16 py-16 min-[60rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[60rem]:gap-(--gap-columns) min-[60rem]:py-24">
-        <section aria-labelledby="pie-publica" className="grid content-start gap-6">
-          <h2 id="pie-publica" className="text-section">
-            ¿Hiciste algo que merece verse?
-          </h2>
-          <p className="lead text-ink-2">
-            Envíanos tu proyecto con imágenes y créditos. El equipo editorial lo revisa y te escribe si lo publicamos.
-          </p>
-          <ButtonLink href={routes.submit} className="justify-self-start">
-            Publica tu proyecto
-          </ButtonLink>
-        </section>
-        <section aria-labelledby="pie-boletin" className="grid content-start gap-6">
-          <h2 id="pie-boletin" className="text-2xl">
-            Boletín
-          </h2>
-          <p className="max-w-[44ch] text-ink-2">Una selección de lo publicado, en tu correo. Sin nada más.</p>
-          <NewsletterForm endpoint={newsletterEndpoint} preview={newsletterPreview} />
-        </section>
-      </div>
+      <section aria-labelledby="pie-publica" className="shell grid gap-6 py-16 min-[60rem]:py-24">
+        <h2 id="pie-publica" className="text-section">
+          ¿Hiciste algo que merece verse?
+        </h2>
+        <p className="lead text-ink-2">
+          Envíanos tu proyecto con imágenes y créditos. El equipo editorial lo revisa y te escribe si lo publicamos.
+        </p>
+        <ButtonLink href={routes.submit} className="justify-self-start">
+          Publica tu proyecto
+        </ButtonLink>
+      </section>
 
       <div className="shell grid gap-12 border-t border-rule py-12 min-[40rem]:grid-cols-[repeat(2,minmax(0,1fr))] min-[75rem]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <nav aria-label="Colecciones" className="grid content-start gap-3">
