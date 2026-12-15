@@ -1,0 +1,33 @@
+# Supabase pausa los proyectos del plan gratuito que pasan 7 días con poca
+# actividad. Este flujo hace una lectura pública mínima dos veces por semana.
+# Necesita dos secretos del repositorio (Settings → Secrets and variables →
+# Actions): SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY. Sin ellos, no hace nada.
+# Si pasas a un plan de pago, puedes borrar este archivo.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: "17 9 * * 1,4" # lunes y jueves, 09:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Lectura ligera de la base de datos
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Faltan los secretos SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY: no se hace nada."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            "$SUPABASE_URL/rest/v1/tags?select=slug&limit=1" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -o /dev/null
+          echo "Supabase respondió."

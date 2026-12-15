@@ -1,5 +1,6 @@
 "use client";
 
+import { EDITORIAL_IMAGE, prepareImage } from "@/lib/images/prepare";
 import { buckets, publicUrl, storagePaths } from "@/lib/storage";
 import { getBrowserClient } from "@/lib/supabase/browser";
 
@@ -25,11 +26,12 @@ async function measure(file: File): Promise<{ width: number; height: number; blu
   return { width, height, blur };
 }
 
-/** Uploads an image to editorial/posts/{postId}/ (RLS: whoever can edit the post). */
-export async function uploadPostImage(postId: string, file: File): Promise<UploadedImage> {
-  if (!file.type.startsWith("image/")) throw new Error("Ese archivo no es una imagen.");
-  if (file.size > 25 * 1024 * 1024) throw new Error("La imagen supera 25 MB.");
-  const [dims] = await Promise.all([measure(file)]);
+/** Shrinks, then uploads an image to editorial/posts/{postId}/ (RLS: whoever can edit the post). */
+export async function uploadPostImage(postId: string, original: File): Promise<UploadedImage> {
+  if (!original.type.startsWith("image/")) throw new Error("Ese archivo no es una imagen.");
+  if (original.size > 25 * 1024 * 1024) throw new Error("La imagen supera 25 MB.");
+  const file = await prepareImage(original, EDITORIAL_IMAGE);
+  const dims = await measure(file);
   const path = storagePaths.postImage(postId, file.name);
   const { error } = await getBrowserClient()
     .storage.from(buckets.editorial)

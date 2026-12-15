@@ -36,6 +36,7 @@ export const routes = {
     post: (id: string) => `/estudio/publicaciones/${id}`,
     submissions: "/estudio/envios",
     submission: (id: string) => `/estudio/envios/${id}`,
+    team: "/estudio/equipo",
   },
 } as const;
 

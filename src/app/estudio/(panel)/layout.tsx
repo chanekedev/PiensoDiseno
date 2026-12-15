@@ -14,6 +14,7 @@ async function Bar() {
     { href: routes.studio.home, label: "Inicio" },
     { href: routes.studio.posts, label: "Publicaciones" },
     ...(member && hasRole(member, "editor") ? [{ href: routes.studio.submissions, label: "Envíos" }] : []),
+    ...(member && hasRole(member, "admin") ? [{ href: routes.studio.team, label: "Equipo" }] : []),
   ];
   return (
     <>

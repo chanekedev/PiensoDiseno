@@ -15,6 +15,7 @@ import {
   type SubmissionErrors,
   type SubmissionInput,
 } from "@/lib/submissions";
+import { prepareImage, SUBMISSION_IMAGE } from "@/lib/images/prepare";
 import { getBrowserClient } from "@/lib/supabase/browser";
 
 import { finishSubmission, startSubmission } from "./actions";
@@ -116,6 +117,9 @@ export function SubmissionForm({ collections, software }: { collections: Collect
     }
 
     setPhase({ kind: "saving" });
+    // Large photos are shrunk here so the upload is quicker on a phone connection.
+    const prepared = await Promise.all(files.map((f) => prepareImage(f.file, SUBMISSION_IMAGE)));
+    input.files = prepared.map((file) => ({ name: file.name, type: file.type, size: file.size }));
     const started = await startSubmission(input).catch(() => null);
     if (!started || !started.ok) {
       setErrors(started?.ok === false ? started.errors : { form: "No pudimos guardar el envío. Inténtalo otra vez en unos minutos." });
@@ -130,7 +134,8 @@ export function SubmissionForm({ collections, software }: { collections: Collect
     const results = await Promise.all(
       files.map(async (f, i) => {
         const target = started.uploads[i]!;
-        const { error } = await storage.uploadToSignedUrl(target.path, target.token, f.file, { contentType: f.file.type });
+        const file = prepared[i]!;
+        const { error } = await storage.uploadToSignedUrl(target.path, target.token, file, { contentType: file.type });
         done += 1;
         setPhase({ kind: "uploading", done, total: files.length });
         return { ok: !error, path: target.path, alt: f.alt };

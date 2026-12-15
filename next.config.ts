@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // IMAGE_OPTIMIZATION=off serves the originals untouched. A fallback for hosts
+    // whose resizer is limited or metered; uploads are already shrunk to WebP.
+    unoptimized: process.env.IMAGE_OPTIMIZATION === "off",
     // Only our own Supabase public buckets; every other host is refused.
     remotePatterns: [
       { protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" },
