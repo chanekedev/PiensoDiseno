@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { isSupabaseConfigured } from "@/lib/env";
+
 /**
  * Runs only on the team studio. It refreshes the Supabase session cookie and
  * sends signed-out visitors to the sign-in page. This is an optimistic check:
@@ -10,6 +12,12 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC_PATHS = new Set(["/estudio/acceso", "/estudio/confirmar"]);
 
 export async function proxy(request: NextRequest) {
+  // Fresh checkout without Supabase keys: the sign-in page explains what is missing.
+  if (!isSupabaseConfigured()) {
+    if (PUBLIC_PATHS.has(request.nextUrl.pathname)) return NextResponse.next();
+    return NextResponse.redirect(new URL("/estudio/acceso", request.url));
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
