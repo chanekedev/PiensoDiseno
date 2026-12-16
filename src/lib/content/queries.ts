@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { cacheTags } from "@/lib/cache-tags";
+import { seedCollections } from "@/lib/content/seed";
 import { isSupabaseConfigured } from "@/lib/env";
 import { publicUrl } from "@/lib/storage";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -185,7 +186,11 @@ export async function getCollection(slug: string): Promise<(CollectionRef & { de
   "use cache";
   cacheTag(cacheTags.taxonomy, cacheTags.tag(slug));
   cacheLife("days");
-  if (!isSupabaseConfigured()) return null;
+  // Without Supabase (a fresh checkout), the starter collections still open as empty pages.
+  if (!isSupabaseConfigured()) {
+    const seed = seedCollections.find((c) => c.slug === slug);
+    return seed ? { ...seed, description: null } : null;
+  }
   const { data, error } = await createPublicClient()
     .from("tags")
     .select("slug, name, description")

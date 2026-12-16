@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import type { CollectionRef, SocialLink } from "@/lib/content/types";
 import { routes } from "@/lib/routes";
@@ -36,7 +35,7 @@ function Column({ title, links }: { title: string; links: { label: string; href:
 
 /**
  * Footer: the invitation to send work (the site runs on submissions), an
- * index of collections and site pages, then the mast. The newsletter form
+ * index of collections and site pages, then the copyright line. The newsletter form
  * (./newsletter-form.tsx) joins here once a provider is chosen.
  * `social` renders only when real profiles exist; `credits` carries photo
  * credits for any stand-in imagery on the page.
@@ -90,8 +89,7 @@ export function SiteFooter({
         {social.length > 0 ? <Column title="Síguenos" links={social} /> : null}
       </div>
 
-      <div className="shell grid gap-6 pb-10">
-        <Logo className="w-full max-w-[min(100%,40rem)] h-auto" />
+      <div className="shell grid pb-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-rule pt-4 text-sm text-muted">
           <p>© Pienso Diseño</p>
           {credits ? (
