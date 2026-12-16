@@ -2,6 +2,8 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 
+import { headers } from "next/headers";
+
 import { supabaseSecretKey } from "@/lib/env.server";
 import { createSubmissionUpload } from "@/lib/storage.server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -28,6 +30,44 @@ function sign(id: string, paths: string[]): string {
 
 const GENERIC = "No pudimos guardar el envío. Inténtalo otra vez en unos minutos.";
 
+/**
+ * A stable, non-reversible fingerprint of the sender's connection. Only the
+ * HMAC is stored. The first X-Forwarded-For entry is the client on Vercel and
+ * most proxies; if a host lets it be spoofed, the global cap still holds.
+ */
+async function clientHash(): Promise<string> {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip")?.trim() || "desconocido";
+  return createHmac("sha256", supabaseSecretKey()).update(`client:${ip}`).digest("base64url").slice(0, 43);
+}
+
+type Admin = ReturnType<typeof createAdminClient>;
+
+async function countSince(supabase: Admin, hours: number, hash?: string): Promise<number> {
+  let q = supabase
+    .from("submissions")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", new Date(Date.now() - hours * 3600 * 1000).toISOString());
+  if (hash) q = q.eq("client_hash", hash);
+  const { count, error } = await q;
+  if (error) throw error;
+  return count ?? 0;
+}
+
+/** Returns a message when this sender, or everyone together, has sent too much lately. */
+async function overLimit(supabase: Admin, hash: string): Promise<string | null> {
+  const [hour, day, all] = await Promise.all([
+    countSince(supabase, 1, hash),
+    countSince(supabase, 24, hash),
+    countSince(supabase, 1),
+  ]);
+  if (hour >= SUBMISSION_LIMITS.perClientPerHour || day >= SUBMISSION_LIMITS.perClientPerDay) {
+    return "Ya recibimos varios envíos desde tu conexión. Si te falta alguno, escríbenos o vuelve a intentarlo mañana.";
+  }
+  if (all >= SUBMISSION_LIMITS.allPerHour) return "Estamos recibiendo muchos envíos ahora mismo. Inténtalo de nuevo en una hora.";
+  return null;
+}
+
 export async function startSubmission(input: SubmissionInput): Promise<StartResult> {
   // Bots: a filled honeypot or an instant submit gets a quiet, believable failure.
   if (input.website.trim() || Date.now() - input.startedAt < SUBMISSION_LIMITS.minSecondsOnForm * 1000) {
@@ -38,6 +78,13 @@ export async function startSubmission(input: SubmissionInput): Promise<StartResu
   if (Object.keys(errors).length) return { ok: false, errors };
 
   const supabase = createAdminClient();
+
+  const hash = await clientHash();
+  const limited = await overLimit(supabase, hash).catch((e: unknown) => {
+    console.error("startSubmission limit", e);
+    return GENERIC;
+  });
+  if (limited) return { ok: false, errors: { form: limited } };
 
   // Turn collection and software slugs into ids, ignoring anything unknown.
   const [{ data: tags }, { data: software }] = await Promise.all([
@@ -62,6 +109,7 @@ export async function startSubmission(input: SubmissionInput): Promise<StartResu
       tag_ids: (tags ?? []).map((t) => t.id),
       software_ids: (software ?? []).map((s) => s.id),
       rights_confirmed: true,
+      client_hash: hash,
     })
     .select("id")
     .single();

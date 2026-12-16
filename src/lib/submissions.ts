@@ -10,6 +10,11 @@ export const SUBMISSION_LIMITS = {
   maxCollections: 3,
   maxCredits: 12,
   minSecondsOnForm: 4,
+  /** Per connection, so one sender cannot flood the inbox or fill storage. */
+  perClientPerHour: 3,
+  perClientPerDay: 8,
+  /** Across everyone: a backstop if a sender hides behind many addresses. */
+  allPerHour: 40,
 } as const;
 
 export const SUBMISSION_FILE_TYPES = [

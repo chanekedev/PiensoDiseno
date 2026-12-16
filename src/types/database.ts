@@ -437,6 +437,7 @@ export type Database = {
           display_name: string;
           id: string;
           instagram_url: string | null;
+          is_staff: boolean | null;
           role: Database["public"]["Enums"]["app_role"] | null;
           updated_at: string;
           username: string;
@@ -451,6 +452,7 @@ export type Database = {
           display_name?: string;
           id: string;
           instagram_url?: string | null;
+          is_staff?: never;
           role?: Database["public"]["Enums"]["app_role"] | null;
           updated_at?: string;
           username: string;
@@ -464,6 +466,7 @@ export type Database = {
           display_name?: string;
           id?: string;
           instagram_url?: string | null;
+          is_staff?: never;
           role?: Database["public"]["Enums"]["app_role"] | null;
           updated_at?: string;
           username?: string;
@@ -556,6 +559,7 @@ export type Database = {
       };
       submissions: {
         Row: {
+          client_hash: string | null;
           contact_email: string;
           contact_name: string;
           created_at: string;
@@ -577,6 +581,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          client_hash?: string | null;
           contact_email: string;
           contact_name: string;
           created_at?: string;
@@ -597,6 +602,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          client_hash?: string | null;
           contact_email?: string;
           contact_name?: string;
           created_at?: string;

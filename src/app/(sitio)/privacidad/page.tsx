@@ -30,6 +30,10 @@ export default function PrivacyPage() {
         subas. Los usamos solo para revisar el envío, escribirte sobre él y, si lo publicamos, dar los créditos que
         nos indicas. Los archivos se guardan en un almacenamiento privado al que solo accede el equipo editorial.
       </p>
+      <p>
+        Para frenar el envío masivo de spam, cada envío guarda además una huella cifrada de tu conexión. No es tu
+        dirección IP ni permite recuperarla: solo sirve para contar cuántos envíos llegan desde una misma conexión.
+      </p>
       <p>Si no publicamos el proyecto, borramos el envío y sus archivos cuando ya no los necesitamos para responderte.</p>
       <h2>Quién nos ayuda</h2>
       <p>

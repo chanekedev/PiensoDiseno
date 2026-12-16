@@ -4,10 +4,42 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
   : "localhost";
 
+const isDev = process.env.NODE_ENV !== "production";
+const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : "";
+
+/*
+ * Content-Security-Policy: what the browser may load and where it may send data.
+ * Scripts only from this site. 'unsafe-inline' stays because Next.js inlines
+ * small bootstrap scripts in prerendered pages; a nonce would force every page
+ * to render per request. Images, uploads and API calls only reach our own
+ * Supabase project; frames only YouTube (no-cookie) and Vimeo; nobody may
+ * frame this site, inject <base>, plugins or post forms elsewhere.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${supabaseOrigin}`,
+  "font-src 'self'",
+  `media-src 'self' blob: ${supabaseOrigin}`,
+  `connect-src 'self' ${supabaseOrigin}${isDev ? " ws: wss:" : ""}`,
+  "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+]
+  .map((d) => d.replace(/\s+/g, " ").trim())
+  .join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];

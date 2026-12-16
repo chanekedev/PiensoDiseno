@@ -24,7 +24,7 @@ Paso a paso en **[docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)**: Supabase (tablas, c
 
 ```
 brand/                     logo.svg (vectorizado), logo-source.jpg (original)
-supabase/migrations/       0001 esquema, RLS, storage, búsqueda; 0002 portadas, slugs reservados, guardia de publicación
+supabase/migrations/       0001 esquema, RLS, storage, búsqueda; 0002 portadas, slugs, guardia de publicación; 0003 refuerzo de seguridad
 supabase/templates/        correos de invitación y recuperación (pegar en Supabase Auth)
 docs/DESPLIEGUE.md         guía de puesta en producción
 .github/workflows/         ping para que Supabase gratuito no se pause

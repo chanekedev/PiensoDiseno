@@ -36,6 +36,7 @@ Elige una de estas dos formas.
 
 1. `supabase/migrations/0001_init.sql`
 2. `supabase/migrations/0002_covers_and_reserved_slugs.sql`
+3. `supabase/migrations/0003_security_hardening.sql`
 
 Cada una debe terminar sin errores antes de pasar a la siguiente.
 
@@ -80,6 +81,8 @@ En *Authentication → Sign In / Providers*:
 
 - desactiva **Allow new users to sign up**: al equipo se le invita desde el estudio;
 - deja activado el proveedor **Email**.
+
+En la configuración del proveedor **Email**, sube la **longitud mínima de contraseña** a `10`, la misma que pide el estudio. Así nadie puede poner una contraseña más corta llamando a Supabase directamente. Si el panel ofrece exigir minúsculas, mayúsculas y números, actívalo también.
 
 ### 2.2 Direcciones
 
@@ -232,7 +235,29 @@ Si un día el proyecto se pausa, se restaura desde el panel de Supabase sin perd
 
 ---
 
-## 8. Comprobación final
+## 8. Seguridad: lo que ya trae el sitio y lo que te toca
+
+Ya incluido:
+
+- **Reglas en la base de datos (RLS) en todas las tablas.** Los visitantes solo leen lo publicado. Los autores no pueden publicar, destacar ni patrocinar. Los roles solo los cambia un admin.
+- **Clave secreta solo en el servidor.** Nunca llega al navegador.
+- **Formulario de envíos con límites:** 3 envíos por hora y 8 por día desde la misma conexión, y 40 por hora en total. Tipos y tamaños de archivo controlados, y subida con enlaces firmados.
+- **Cabeceras de seguridad:** CSP, HSTS, protección contra clickjacking y más.
+- **Enlaces validados:** todos deben empezar por `http(s)://`, también en la base de datos. Eso bloquea los enlaces `javascript:`.
+
+Te toca:
+
+- **Contraseñas fuertes y únicas** para Supabase, GitHub, Hostinger y tu hosting, con la verificación en dos pasos activada en esas cuatro cuentas. Quien entra en una de ellas tiene el sitio entero.
+- **No compartas la clave secreta** (`sb_secret_...`). Si se filtra, en Supabase *Project Settings → API Keys* crea una nueva, cámbiala en el hosting y borra la antigua.
+- **Dependencias al día.** Cada pocos meses ejecuta el comando de abajo y, si informa de vulnerabilidades, `npm audit fix`. Después vuelve a desplegar.
+
+```bash
+npm audit
+```
+
+- **Si llega spam al formulario** a pesar de los límites, se puede añadir Cloudflare Turnstile, una verificación anti-bots gratuita que necesita una cuenta de Cloudflare.
+
+## 9. Comprobación final
 
 Con el sitio en línea:
 
@@ -249,7 +274,7 @@ Antes de anunciar el sitio, completa la página de **Privacidad** (`src/app/(sit
 
 ---
 
-## 9. Mantenimiento
+## 10. Mantenimiento
 
 - **Cambios en la base de datos:** cada cambio va en una migración nueva en `supabase/migrations/` (`0003_...sql`). Aplícala como en el paso 1.2 y regenera los tipos con `npm run db:types`.
 - **Copias de seguridad:** el plan gratuito no ofrece copias descargables. Haz una de vez en cuando con `npx supabase db dump -f copia.sql` y guárdala fuera del repositorio, porque contiene correos del equipo y de quienes envían proyectos.

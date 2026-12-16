@@ -397,9 +397,9 @@ export async function getAuthor(username: string): Promise<AuthorRef | null> {
   if (!isSupabaseConfigured()) return null;
   const { data, error } = await createPublicClient()
     .from("profiles")
-    .select("username, display_name, bio, avatar_path, behance_url, instagram_url, website_url, role")
+    .select("username, display_name, bio, avatar_path, behance_url, instagram_url, website_url")
     .eq("username", username)
-    .not("role", "is", null)
+    .eq("is_staff", true)
     .maybeSingle();
   if (error) fail("getAuthor", error);
   if (!data) return null;
