@@ -13,8 +13,20 @@ function required(name: string, value: string | undefined): string {
   return value;
 }
 
+/**
+ * Project URL, reduced to its origin (https://xxxx.supabase.co). The dashboard
+ * also shows longer forms such as .../rest/v1/, which the Supabase clients
+ * would turn into invalid paths, so anything after the host is dropped.
+ */
 export function supabaseUrl(): string {
-  return required("NEXT_PUBLIC_SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const value = required("NEXT_PUBLIC_SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL).trim();
+  try {
+    return new URL(value).origin;
+  } catch {
+    throw new Error(
+      `NEXT_PUBLIC_SUPABASE_URL no es una dirección válida ("${value}"). Debe ser como https://xxxx.supabase.co`,
+    );
+  }
 }
 
 /** Publishable key (sb_publishable_...) or the legacy anon key. Safe in the browser: RLS guards every table. */

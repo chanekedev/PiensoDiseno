@@ -2,6 +2,7 @@
 
 import { createBrowserClient } from "@supabase/ssr";
 
+import { supabaseUrl } from "@/lib/env";
 import type { Database } from "@/types/database";
 
 let client: ReturnType<typeof createBrowserClient<Database>> | undefined;
@@ -12,7 +13,7 @@ let client: ReturnType<typeof createBrowserClient<Database>> | undefined;
  */
 export function getBrowserClient() {
   client ??= createBrowserClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    supabaseUrl(),
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
   );
   return client;
