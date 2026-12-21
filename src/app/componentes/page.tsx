@@ -45,7 +45,7 @@ const examples: { photo: string; title: string; type: PostType; collections: str
   { photo: "wood-type", title: "Tipos móviles de madera vistos de cerca", type: "project", collections: ["tipografia", "diseno-grafico"], date: "2026-12-14T09:00:00Z", dek: "Ejemplo de entradilla: dos líneas que dicen de qué va la pieza y por qué merece la mirada." },
   { photo: "silkscreen-prints", title: "Serigrafía en un taller compartido", type: "case_study", collections: ["diseno-grafico", "arte"], date: "2026-12-13T09:00:00Z" },
   { photo: "pencils", title: "Lápices de colores ordenados por tono", type: "roundup", collections: ["ilustracion"], date: "2026-12-12T09:00:00Z", sponsored: true },
-  { photo: "open-book", title: "Un libro abierto sobre la mesa de lectura", type: "article", collections: ["diseno-editorial", "libros"], date: "2026-12-11T09:00:00Z" },
+  { photo: "open-book", title: "Un libro abierto sobre la mesa de lectura", type: "article", collections: ["diseno-editorial", "tendencias"], date: "2026-12-11T09:00:00Z" },
   { photo: "glass-facade", title: "Fachada de vidrio y reflejos", type: "interview", collections: ["arquitectura", "fotografia"], date: "2026-12-10T09:00:00Z" },
   { photo: "screen-printing", title: "Pantallas de serigrafía listas para imprimir", type: "tutorial", collections: ["diseno-grafico", "tutoriales"], date: "2026-12-09T09:00:00Z" },
 ];

@@ -22,7 +22,7 @@ export const seedCollections: CollectionRef[] = [
   { slug: "arte", name: "Arte" },
   { slug: "arquitectura", name: "Arquitectura" },
   { slug: "tutoriales", name: "Tutoriales" },
-  { slug: "libros", name: "Libros" },
+  { slug: "tendencias", name: "Tendencias" },
 ];
 
 export const seedSoftware: { slug: string; name: string }[] = [

@@ -233,7 +233,7 @@ insert into public.tags (slug, name, is_collection, sort_order) values
   ('arte',                'Arte',                    true, 14),
   ('arquitectura',        'Arquitectura',            true, 15),
   ('tutoriales',          'Tutoriales',              true, 16),
-  ('libros',              'Libros',                  true, 17);
+  ('tendencias',          'Tendencias',              true, 17);
 
 insert into public.software (slug, name, sort_order) values
   ('illustrator', 'Illustrator', 1),

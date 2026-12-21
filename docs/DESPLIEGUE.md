@@ -37,6 +37,7 @@ Elige una de estas dos formas.
 1. `supabase/migrations/0001_init.sql`
 2. `supabase/migrations/0002_covers_and_reserved_slugs.sql`
 3. `supabase/migrations/0003_security_hardening.sql`
+4. `supabase/migrations/0004_rename_libros_to_tendencias.sql`
 
 Cada una debe terminar sin errores antes de pasar a la siguiente.
 
