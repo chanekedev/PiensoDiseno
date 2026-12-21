@@ -49,6 +49,12 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/estudio/acceso
           Ese enlace ya no sirve: caducó o ya se usó. Pide uno nuevo con «¿Olvidaste la contraseña?».
         </p>
       ) : null}
+      {sp.aviso === "enlace-otro-navegador" ? (
+        <p role="alert" className="border-l-2 border-error pl-4">
+          No pudimos validar el enlace. Ábrelo en el mismo navegador donde lo pediste o, si ya pasó un rato, pide
+          uno nuevo con «¿Olvidaste la contraseña?».
+        </p>
+      ) : null}
       <SignInForm next={next} />
     </div>
   );
