@@ -38,6 +38,7 @@ Elige una de estas dos formas.
 2. `supabase/migrations/0002_covers_and_reserved_slugs.sql`
 3. `supabase/migrations/0003_security_hardening.sql`
 4. `supabase/migrations/0004_rename_libros_to_tendencias.sql`
+5. `supabase/migrations/0005_remove_ui_ux_and_arquitectura.sql`
 
 Cada una debe terminar sin errores antes de pasar a la siguiente.
 

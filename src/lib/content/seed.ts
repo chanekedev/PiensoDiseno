@@ -17,10 +17,8 @@ export const seedCollections: CollectionRef[] = [
   { slug: "3d", name: "3D" },
   { slug: "motion", name: "Motion" },
   { slug: "fotografia", name: "Fotografía" },
-  { slug: "ui-ux", name: "UI/UX" },
   { slug: "diseno-web", name: "Diseño web" },
   { slug: "arte", name: "Arte" },
-  { slug: "arquitectura", name: "Arquitectura" },
   { slug: "tutoriales", name: "Tutoriales" },
   { slug: "tendencias", name: "Tendencias" },
 ];

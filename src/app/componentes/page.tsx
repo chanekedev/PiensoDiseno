@@ -46,7 +46,7 @@ const examples: { photo: string; title: string; type: PostType; collections: str
   { photo: "silkscreen-prints", title: "Serigrafía en un taller compartido", type: "case_study", collections: ["diseno-grafico", "arte"], date: "2026-12-13T09:00:00Z" },
   { photo: "pencils", title: "Lápices de colores ordenados por tono", type: "roundup", collections: ["ilustracion"], date: "2026-12-12T09:00:00Z", sponsored: true },
   { photo: "open-book", title: "Un libro abierto sobre la mesa de lectura", type: "article", collections: ["diseno-editorial", "tendencias"], date: "2026-12-11T09:00:00Z" },
-  { photo: "glass-facade", title: "Fachada de vidrio y reflejos", type: "interview", collections: ["arquitectura", "fotografia"], date: "2026-12-10T09:00:00Z" },
+  { photo: "glass-facade", title: "Fachada de vidrio y reflejos", type: "interview", collections: ["fotografia"], date: "2026-12-10T09:00:00Z" },
   { photo: "screen-printing", title: "Pantallas de serigrafía listas para imprimir", type: "tutorial", collections: ["diseno-grafico", "tutoriales"], date: "2026-12-09T09:00:00Z" },
 ];
 

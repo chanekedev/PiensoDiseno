@@ -228,12 +228,10 @@ insert into public.tags (slug, name, is_collection, sort_order) values
   ('3d',                  '3D',                      true,  9),
   ('motion',              'Motion',                  true, 10),
   ('fotografia',          'Fotografía',              true, 11),
-  ('ui-ux',               'UI/UX',                   true, 12),
-  ('diseno-web',          'Diseño web',              true, 13),
-  ('arte',                'Arte',                    true, 14),
-  ('arquitectura',        'Arquitectura',            true, 15),
-  ('tutoriales',          'Tutoriales',              true, 16),
-  ('tendencias',          'Tendencias',              true, 17);
+  ('diseno-web',          'Diseño web',              true, 12),
+  ('arte',                'Arte',                    true, 13),
+  ('tutoriales',          'Tutoriales',              true, 14),
+  ('tendencias',          'Tendencias',              true, 15);
 
 insert into public.software (slug, name, sort_order) values
   ('illustrator', 'Illustrator', 1),
